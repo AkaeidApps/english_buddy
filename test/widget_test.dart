@@ -191,8 +191,16 @@ Future<void> _openFirstLesson(
   await tester.pumpAndSettle();
   await tester.tap(find.text('Start learning'));
   await tester.pumpAndSettle();
-  await tester.ensureVisible(find.text('Start lesson'));
+  
+  await tester.pump(const Duration(milliseconds: 200));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Start lesson'));
+
+  await tester.scrollUntilVisible(
+    find.text('Start Learning'),
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Start Learning'));
   await tester.pumpAndSettle();
 }
